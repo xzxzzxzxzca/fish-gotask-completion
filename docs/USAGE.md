@@ -1,0 +1,23 @@
+# Usage
+
+## Basic
+1. Change into a directory that contains a Taskfile (`Taskfile.yml` or `Taskfile.yaml`).
+2. Type `task <TAB>` to list task names.
+
+## Namespaced tasks
+If your Taskfile contains namespaced tasks like `lint:go` or `lint:js`, they will appear as-is in completions.
+
+## Refreshing completions
+Completions are generated on demand by running:
+
+```bash
+task --list-all
+```
+
+If you add tasks and don't see them immediately, check that `task --list-all` shows them. If it does, reload fish:
+
+```fish
+functions -e __task_list
+```
+
+Then try `task <TAB>` again.

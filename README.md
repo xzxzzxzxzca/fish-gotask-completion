@@ -2,6 +2,10 @@
 
 Fish shell autocompletion for go-task (`task`) task names.
 
+## Contents
+- `completions/task.fish`: Completion definition for `task`.
+- `functions/__task_list.fish`: Helper that lists available tasks.
+
 ## Install
 Option 1: copy files into your fish config
 
@@ -27,3 +31,15 @@ source ~/.config/fish/completions/task.fish
 
 ## Usage
 Type `task <TAB>` in a directory with a `Taskfile.yml` or `Taskfile.yaml`.
+
+For more examples, see `docs/USAGE.md`.
+
+## Troubleshooting
+See `docs/TROUBLESHOOTING.md`.
+
+## Tests
+Lightweight tests live in `tests/run.sh`.
+
+```bash
+./tests/run.sh
+```
