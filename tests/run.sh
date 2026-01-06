@@ -36,4 +36,12 @@ if [ "$result" != "$expected" ]; then
   exit 1
 fi
 
+result_trunc=$(fish -c "set -gx PATH $mock_dir:\$PATH; set -gx TASK_COMPLETION_HINT_MAX 5; source $repo_root/functions/__task_list.fish; __task_list" | tr '\n' ' ')
+
+expected_trunc=$'build\tBuild... lint\tLint ... lint:js\tLint ... '
+if [ "$result_trunc" != "$expected_trunc" ]; then
+  echo "unexpected truncated completion list: '$result_trunc'"
+  exit 1
+fi
+
 echo "ok"

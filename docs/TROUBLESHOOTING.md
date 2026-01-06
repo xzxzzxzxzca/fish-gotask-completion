@@ -16,6 +16,13 @@ Some terminals render emoji with unexpected widths. You can strip non-ASCII char
 set -gx TASK_COMPLETION_STRIP_EMOJI 1
 ```
 
+## Hints are too long
+Limit hint length with:
+
+```fish
+set -gx TASK_COMPLETION_HINT_MAX 40
+```
+
 ## Completions are stale
 Fish caches function definitions. If you updated the helper, reload it:
 

@@ -13,6 +13,9 @@ If your Taskfile defines task descriptions, they will appear as completion hints
 ## Emoji stripping
 Set `TASK_COMPLETION_STRIP_EMOJI=1` to remove non-ASCII characters (including emoji) from descriptions if your terminal mis-renders them.
 
+## Hint length
+Set `TASK_COMPLETION_HINT_MAX=40` (or any positive integer) to truncate long descriptions. The truncation appends `...`.
+
 ## Refreshing completions
 Completions are generated on demand by running:
 
