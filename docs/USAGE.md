@@ -7,6 +7,9 @@
 ## Namespaced tasks
 If your Taskfile contains namespaced tasks like `lint:go` or `lint:js`, they will appear as-is in completions.
 
+## Descriptions
+If your Taskfile defines task descriptions, they will appear as completion hints.
+
 ## Refreshing completions
 Completions are generated on demand by running:
 

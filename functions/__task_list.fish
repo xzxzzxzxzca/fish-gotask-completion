@@ -12,5 +12,15 @@ function __task_list --description 'List go-task tasks for fish completion'
         return 0
     end
 
-    echo $json | jq -r '.tasks[]?.name, .Tasks[]?.name' 2>/dev/null
+    # Output as "name<TAB>description" when both are present so fish renders hints.
+    echo $json | jq -r '
+        (.tasks // .Tasks // [])[]
+        | .name as $name
+        | (.desc // .description // .summary // "") as $desc
+        | if ($name | length) > 0 and ($desc | length) > 0 then ($name + "\t" + $desc)
+          elif ($name | length) > 0 then $name
+          elif ($desc | length) > 0 then $desc
+          else empty
+          end
+    ' 2>/dev/null
 end

@@ -22,7 +22,7 @@ cat <<'TASK' > "$mock_dir/task"
 #!/usr/bin/env sh
 if [ "$1" = "--list-all" ]; then
   cat <<'OUT'
-{"tasks":[{"name":"build"},{"name":"lint"},{"name":"lint:js"}]}
+{"tasks":[{"name":"build","desc":"Build the project"},{"name":"lint","desc":"Lint the project"},{"name":"lint:js","desc":"Lint JS"}]}
 OUT
 fi
 TASK
@@ -30,7 +30,7 @@ chmod +x "$mock_dir/task"
 
 result=$(fish -c "set -gx PATH $mock_dir:\$PATH; source $repo_root/functions/__task_list.fish; __task_list" | tr '\n' ' ')
 
-expected="build lint lint:js "
+expected=$'build\tBuild the project lint\tLint the project lint:js\tLint JS '
 if [ "$result" != "$expected" ]; then
   echo "unexpected completion list: '$result'"
   exit 1
