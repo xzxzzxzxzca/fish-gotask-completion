@@ -9,6 +9,13 @@
 ## Completion shows only header text
 If `task --list-all` output is customized by wrappers or aliases, try running `command task --list-all` and ensure the output is plain.
 
+## Emoji or odd spacing in descriptions
+Some terminals render emoji with unexpected widths. You can strip non-ASCII characters (including emoji) from descriptions with:
+
+```fish
+set -gx TASK_COMPLETION_STRIP_EMOJI 1
+```
+
 ## Completions are stale
 Fish caches function definitions. If you updated the helper, reload it:
 

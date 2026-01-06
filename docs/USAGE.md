@@ -10,6 +10,9 @@ If your Taskfile contains namespaced tasks like `lint:go` or `lint:js`, they wil
 ## Descriptions
 If your Taskfile defines task descriptions, they will appear as completion hints.
 
+## Emoji stripping
+Set `TASK_COMPLETION_STRIP_EMOJI=1` to remove non-ASCII characters (including emoji) from descriptions if your terminal mis-renders them.
+
 ## Refreshing completions
 Completions are generated on demand by running:
 
