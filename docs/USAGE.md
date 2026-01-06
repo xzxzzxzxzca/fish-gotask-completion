@@ -11,7 +11,7 @@ If your Taskfile contains namespaced tasks like `lint:go` or `lint:js`, they wil
 Completions are generated on demand by running:
 
 ```bash
-task --list-all
+task --list-all --json
 ```
 
 If you add tasks and don't see them immediately, check that `task --list-all` shows them. If it does, reload fish:

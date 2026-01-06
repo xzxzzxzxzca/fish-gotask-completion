@@ -37,6 +37,10 @@ For more examples, see `docs/USAGE.md`.
 ## Troubleshooting
 See `docs/TROUBLESHOOTING.md`.
 
+## Requirements
+- `task` (go-task)
+- `jq`
+
 ## Tests
 Lightweight tests live in `tests/run.sh`.
 

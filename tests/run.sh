@@ -5,6 +5,10 @@ if ! command -v fish >/dev/null 2>&1; then
   echo "fish not found; skipping"
   exit 0
 fi
+if ! command -v jq >/dev/null 2>&1; then
+  echo "jq not found; skipping"
+  exit 0
+fi
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
@@ -18,10 +22,7 @@ cat <<'TASK' > "$mock_dir/task"
 #!/usr/bin/env sh
 if [ "$1" = "--list-all" ]; then
   cat <<'OUT'
-task: Available tasks for this project:
-build: Build the project
-lint: Lint the project
-lint:js: Lint JS
+{"tasks":[{"name":"build"},{"name":"lint"},{"name":"lint:js"}]}
 OUT
 fi
 TASK

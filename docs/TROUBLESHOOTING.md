@@ -2,8 +2,9 @@
 
 ## No task names appear
 - Confirm `task` is on your PATH: `command -v task`
+- Confirm `jq` is on your PATH: `command -v jq`
 - Confirm the current directory has a Taskfile: `ls Taskfile.yml Taskfile.yaml`
-- Run `task --list-all` and check that it prints tasks
+- Run `task --list-all --json` and check that it prints tasks
 
 ## Completion shows only header text
 If `task --list-all` output is customized by wrappers or aliases, try running `command task --list-all` and ensure the output is plain.
